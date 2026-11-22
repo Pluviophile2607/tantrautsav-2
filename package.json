@@ -1,0 +1,1 @@
+{"name":"asme","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build"},"dependencies":{"framer-motion":"^12","lucide-react":"^0.468","react":"^19","react-dom":"^19"},"devDependencies":{"@types/react":"^19","@types/react-dom":"^19","@tailwindcss/vite":"^4","tailwindcss":"^4","typescript":"~5.8.3","vite":"^6"}}
