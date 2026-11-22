@@ -5,6 +5,8 @@ import AboutSection from './AboutSection'
 import FeaturedVideoSection from './FeaturedVideoSection'
 import PhilosophySection from './PhilosophySection'
 import EventsSection from './ServicesSection'
+import heroPoster from './assets/portal.webp'
+import heroVideo from './assets/gemini_generated_video_72e7a95b.mp4'
 
 const navigation = [
   { label: 'Home', href: '#home' },
@@ -16,6 +18,15 @@ const navigation = [
 export default function Index() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const [playHeroVideo, setPlayHeroVideo] = useState(false)
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setPlayHeroVideo(!preference.matches)
+    sync()
+    preference.addEventListener('change', sync)
+    return () => preference.removeEventListener('change', sync)
+  }, [])
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 48rem)')
@@ -49,7 +60,11 @@ export default function Index() {
       </header>
       <main id="main" tabIndex={-1}>
         <section id="home" tabIndex={-1} className="hero" aria-labelledby="hero-title">
-          <div className="portal-media hero-portal" aria-hidden="true" />
+          <div className="portal-media hero-portal" aria-hidden="true">
+            {playHeroVideo && (
+              <video className="hero-video" src={heroVideo} poster={heroPoster} muted autoPlay loop playsInline preload="metadata" />
+            )}
+          </div>
           <div className="hero-shade" aria-hidden="true" />
           <div className="embers" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
           <motion.div className="shell hero-content" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65 }}>

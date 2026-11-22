@@ -58,6 +58,7 @@
   .hero { min-height: max(48rem, 100svh); position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden; padding-block: 8rem 7rem; background: radial-gradient(ellipse at 50% 45%, #4b121a, #080508 72%); }
   .portal-media, .hero-shade, .embers { position: absolute; inset: 0; pointer-events: none; }
   .hero-portal { z-index: -3; background: url('./assets/portal.webp') center 52% / cover no-repeat; }
+  .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .hero-shade { z-index: -2; background: linear-gradient(180deg, #0805098c, #08050966 30%, #0a0509ad 73%, var(--ink) 100%), radial-gradient(ellipse at center, #0b050934, #07040884); }
   .hero-content { text-align: center; }
   .hero-label { display: inline-block; padding: .6rem .95rem; border: 1px solid #ffc0be55; border-radius: 2rem; background: #180a10cc; }
@@ -158,7 +159,7 @@
     .highlights { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-portal { animation: portal-breathe 16s ease-in-out infinite alternate; }
+    .hero-portal:not(:has(video)) { animation: portal-breathe 16s ease-in-out infinite alternate; }
     .hero-tagline { animation: signal-glitch 9s 2s ease-in-out infinite; }
     .embers i { animation-name: ember-drift; animation-duration: 11s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
   }
