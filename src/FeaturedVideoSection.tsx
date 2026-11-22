@@ -1,18 +1,17 @@
 import { motion } from 'framer-motion'
-import { videos } from './videos'
+import portal from './assets/portal.webp'
 
 export default function FeaturedVideoSection() {
   return (
-    <section aria-label="Our approach" className="overflow-hidden bg-black px-6 pt-6 pb-20 md:pt-10 md:pb-32">
-      <motion.div className="relative isolate mx-auto aspect-video min-h-80 max-w-6xl overflow-hidden rounded-3xl bg-neutral-900" initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}>
-        <video className="absolute inset-0 h-full w-full object-cover" src={videos.featured} muted autoPlay loop playsInline preload="auto" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-4 sm:p-6 md:flex-row md:items-end md:justify-between md:p-10">
-          <div className="liquid-glass max-w-md rounded-2xl p-5 md:p-8">
-            <h2 className="mb-3 text-xs tracking-widest text-white/50 uppercase">Our Approach</h2>
-            <p className="text-sm leading-relaxed md:text-base">We believe in the power of curiosity-driven exploration. Every project starts with a question, and every answer opens a new door to innovation.</p>
+    <section className="shell featured" aria-labelledby="gate-title">
+      <motion.div className="featured-frame" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.14 }} transition={{ duration: 0.7 }}>
+        <img src={portal} alt="" loading="lazy" decoding="async" />
+        <div className="featured-overlay">
+          <div className="liquid-glass featured-caption">
+            <h2 id="gate-title">The gate is open.</h2>
+            <p>Beyond the ordinary lies a world of challenges. Seven missions await those brave enough to enter.</p>
           </div>
-          <motion.a href="#philosophy" className="liquid-glass rounded-full px-8 py-3 text-sm font-medium hover:bg-white/5" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>Explore more</motion.a>
+          <a className="button secondary liquid-glass" href="#events">Discover the Challenges</a>
         </div>
       </motion.div>
     </section>
