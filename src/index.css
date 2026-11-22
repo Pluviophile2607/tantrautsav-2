@@ -90,27 +90,37 @@
 
   .events { background: radial-gradient(ellipse at 50% 37%, #220d16, transparent 65%); }
   .events-heading { text-align: center; margin-bottom: clamp(2rem, 5vw, 4rem); }
-  .event-grid { --card-columns: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.15rem; }
+  .events { overflow: clip; }
+  .event-carousel { width: min(100%, 36rem); margin-inline: auto; text-align: center; }
+  .event-stack { position: relative; isolation: isolate; display: grid; margin-inline: clamp(.55rem, 2vw, 1.5rem); }
+  .event-back, .event-card { grid-area: 1 / 1; border: 1px solid #69313e; border-radius: 1.6rem; }
+  .event-back { pointer-events: none; position: absolute; inset: 0; background: #25101a; transform: translate(4%, 1%) rotate(5deg) scale(.96); }
+  .event-back:first-child { background: #180d15; transform: translate(-4%, 1%) rotate(-5deg) scale(.96); }
   .event-card {
-    flex: 0 0 calc((100% - (var(--card-columns) - 1) * 1.15rem) / var(--card-columns));
+    position: relative;
     min-width: 0;
-    padding: clamp(1.2rem, 2.45vw, 2rem);
-    border: 1px solid var(--line);
-    border-radius: 1.3rem;
-    background: radial-gradient(ellipse at top left, #381421 0%, #1a0c13 58%, #11090e);
-    transition: border-color .25s, box-shadow .25s, translate .25s;
+    min-height: 23rem;
+    padding: clamp(1.25rem, 5vw, 2.75rem);
+    text-align: left;
+    background: radial-gradient(ellipse at top left, #4b1a2b, #211019 55%, #130a11);
+    box-shadow: 0 18px 56px #0502058c, inset 0 1px #ffb2b028;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
   }
+  .event-card:active { cursor: grabbing; }
   .event-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.65rem; font: 600 .78rem/1 monospace; letter-spacing: .15em; color: #e0a2a7; }
-  .event-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .75rem; color: #ffaaa7; background: #ff64771a; border: 1px solid #ff8b8d57; }
+  .event-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: .85rem; color: #ffaaa7; background: #ff64771a; border: 1px solid #ff8b8d57; }
   .event-category { color: var(--accent); font-weight: 700; font-size: .875rem; }
-  .event-card h3 { margin: .35rem 0 .75rem; font: 400 clamp(2rem, 3.1vw, 3rem)/1 var(--font-instrument); }
+  .event-card h3 { margin: .4rem 0 .8rem; font: 400 clamp(2.2rem, 6vw, 3.7rem)/.98 var(--font-instrument); }
   .event-tagline { color: #ffe1dd; font-weight: 650; margin-bottom: .55rem; }
   .event-description { color: var(--muted); line-height: 1.6; }
-  @media (min-width: 40rem) { .event-grid { --card-columns: 2; } }
-  @media (min-width: 64rem) { .event-grid { --card-columns: 3; } }
-  @media (hover: hover) {
-    .event-card:hover { border-color: #a84b56; box-shadow: 0 0 28px #ce364228; }
-  }
+  .event-controls { margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 1.1rem; }
+  .event-arrow { width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 50%; color: var(--paper); cursor: pointer; }
+  .event-arrow:hover { background: #512331; border-color: var(--accent); }
+  .event-count { min-width: 5rem; color: var(--paper); font: 650 .95rem/1 monospace; letter-spacing: .1em; }
+  .event-count span, .event-hint { color: var(--muted); }
+  .event-hint { margin-top: .8rem; font-size: .875rem; }
 
   .experience { border-top: 1px solid #342028; }
   .experience-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
@@ -151,10 +161,9 @@
     .hero-portal { animation: portal-breathe 16s ease-in-out infinite alternate; }
     .hero-tagline { animation: signal-glitch 9s 2s ease-in-out infinite; }
     .embers i { animation-name: ember-drift; animation-duration: 11s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
-    @media (hover: hover) { .event-card:hover { translate: 0 -4px; } }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-content, .about .shell, .featured-frame, .events-heading, .event-card, .experience-grid {
+    .hero-content, .about .shell, .featured-frame, .events-heading, .experience-grid {
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;
