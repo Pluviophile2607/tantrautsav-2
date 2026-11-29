@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 :root{color-scheme:dark;--ink:#101011;--paper:#f6f5ed;--acid:#ddff32;--muted:#b8b8b0;--line:#333432;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box}
@@ -119,3 +121,26 @@ summary{cursor:pointer;font-weight:700}
 @media(max-width:900px){.shell{width:calc(100% - 56px)}.card{padding:19px}}
 @media(max-width:650px){.shell{width:calc(100% - 32px)}.nav{gap:8px;min-height:64px}.nav .brand{font-size:1.3rem}.nav .small{display:none}nav{gap:14px;font-size:.875rem}.split,.cards{grid-template-columns:1fr}.section{padding-block:55px}.card{min-height:0}.card .symbol{margin-bottom:18px}.ribbon{gap:20px}.footer .brand{font-size:1.3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill{transition:none}}
+
+.events-section {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 18px;
+  background: #101011;
+}
+.events-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 75% 0%, #273319, transparent 75%);
+}
+.events-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #101011dd, transparent 75%),
+              linear-gradient(0deg, #101011, transparent 65%);
+}
+.events-content { position: relative; }
+.events-section .card { background: #19191bec; }
