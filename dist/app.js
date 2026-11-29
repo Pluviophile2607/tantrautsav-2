@@ -1,10 +1,11 @@
-﻿const video = document.querySelector('video');
+const video = document.querySelector('video');
 const button = document.querySelector('.film-button');
-const symbol = button.querySelector('span');
+const label = button.querySelector('.film-label');
 
 function updatePlaybackControl() {
   button.setAttribute('aria-label', video.paused ? 'Play festival teaser' : 'Pause festival teaser');
-  symbol.textContent = video.paused ? '▶' : 'Ⅱ';
+  button.toggleAttribute('data-playing', !video.paused);
+  label.textContent = video.paused ? 'Play teaser' : 'Pause teaser';
 }
 
 async function playTeaser() {
