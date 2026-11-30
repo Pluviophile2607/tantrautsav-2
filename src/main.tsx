@@ -4,6 +4,52 @@ import GradientASCII from './components/GradientASCII';
 import './style.css';
 
 const festivalColors = ['#577629', '#f6f8ff', '#7ba836', '#84cc16'];
+const navigation = [
+  { href: '#events', label: 'Events' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  return (
+    <header className="header" onKeyDown={(event) => {
+      if (event.key === 'Escape' && menuOpen && menuButton.current?.offsetWidth) {
+        setMenuOpen(false);
+        menuButton.current.focus();
+      }
+    }}>
+      <div className="shell nav">
+        <a className="brand nav-brand" href="#top" onClick={() => setMenuOpen(false)}>
+          <span className="nav-mark" aria-hidden="true">{'\u2733'}</span>
+          <span>TANTRAUTSAV<span className="period">.</span></span>
+        </a>
+        <button
+          className="nav-toggle"
+          type="button"
+          ref={menuButton}
+          aria-controls="main-navigation"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          Menu <span className="nav-toggle-icon" aria-hidden="true" />
+        </button>
+        <nav className="nav-panel" id="main-navigation" aria-label="Main navigation" data-open={menuOpen}>
+          <div className="nav-links">
+            {navigation.map(({ href, label }) => (
+              <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+            ))}
+          </div>
+          <a className="pill small nav-cta" href="#events" onClick={() => setMenuOpen(false)}>
+            Explore the fest
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}
 
 function App() {
   const video = useRef<HTMLVideoElement>(null);
@@ -24,13 +70,7 @@ function App() {
 
   return (
     <>
-      <header className="header" id="top">
-        <div className="shell nav">
-          <a className="brand" href="#top"><span className="mark" aria-hidden="true">✳</span> TANTRAUTSAV<span className="period">.</span></a>
-          <nav aria-label="Main navigation"><a href="#events">Events</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
-          <a className="pill small" href="#events">Explore the fest</a>
-        </div>
-      </header>
+      <Header />
       <main>
         <section className="hero" aria-labelledby="title">
           <video className="hero-video" ref={video} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} src={`${import.meta.env.BASE_URL}fest.mp4`} muted loop playsInline preload="metadata" aria-hidden="true"></video>
