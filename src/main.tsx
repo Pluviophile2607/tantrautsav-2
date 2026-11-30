@@ -1,6 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { AnimatePresence } from 'framer-motion';
 import GradientASCII from './components/GradientASCII';
+import FloatingMenu from './components/ui/liquid-morph-floating-menu';
+import PictureRailGallery from './components/ui/picture-rail-gallery';
+import { PICTURE_RAIL_PRINTS } from './components/gallery-prints';
+import HelloPreloader from './components/ui/hello-preloader';
 import './style.css';
 
 const festivalColors = ['#577629', '#f6f8ff', '#7ba836', '#84cc16'];
@@ -10,50 +15,12 @@ const navigation = [
   { href: '#faq', label: 'FAQ' },
 ];
 
-function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-
-  return (
-    <header className="header" onKeyDown={(event) => {
-      if (event.key === 'Escape' && menuOpen && menuButton.current?.offsetWidth) {
-        setMenuOpen(false);
-        menuButton.current.focus();
-      }
-    }}>
-      <div className="shell nav">
-        <a className="brand nav-brand" href="#top" onClick={() => setMenuOpen(false)}>
-          <span className="nav-mark" aria-hidden="true">{'\u2733'}</span>
-          <span>TANTRAUTSAV<span className="period">.</span></span>
-        </a>
-        <button
-          className="nav-toggle"
-          type="button"
-          ref={menuButton}
-          aria-controls="main-navigation"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          Menu <span className="nav-toggle-icon" aria-hidden="true" />
-        </button>
-        <nav className="nav-panel" id="main-navigation" aria-label="Main navigation" data-open={menuOpen}>
-          <div className="nav-links">
-            {navigation.map(({ href, label }) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
-            ))}
-          </div>
-          <a className="pill small nav-cta" href="#events" onClick={() => setMenuOpen(false)}>
-            Explore the fest
-          </a>
-        </nav>
-      </div>
-    </header>
-  );
-}
-
 function App() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [showIntro, setShowIntro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const dismissIntro = useCallback(() => setShowIntro(false), []);
 
   useEffect(() => {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -70,7 +37,19 @@ function App() {
 
   return (
     <>
-      <Header />
+      <AnimatePresence>
+        {showIntro && <HelloPreloader onDismiss={dismissIntro} />}
+      </AnimatePresence>
+      <div inert={showIntro}>
+      <header className="header">
+        <div className="shell">
+          <a className="brand nav-brand" href="#top">
+            <span className="nav-mark" aria-hidden="true">{'\u2733'}</span>
+            <span>TANTRAUTSAV<span className="period">.</span></span>
+          </a>
+        </div>
+      </header>
+      <FloatingMenu items={navigation} />
       <main>
         <section className="hero" aria-labelledby="title">
           <video className="hero-video" ref={video} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} src={`${import.meta.env.BASE_URL}fest.mp4`} muted loop playsInline preload="metadata" aria-hidden="true"></video>
@@ -87,8 +66,18 @@ function App() {
             </button>
           </div>
         </section>
-        <div className="ribbon" aria-hidden="true"><span>BUILD</span><b>✳</b><span>PERFORM</span><b>✳</b><span>COMPETE</span><b>✳</b><span>CONNECT</span><b>✳</b><span>BUILD</span><b>✳</b><span>PERFORM</span></div>
-        <section className="events-section" id="events" aria-labelledby="events-title">
+        <div className="ribbon" aria-hidden="true">
+          <div className="ribbon-track">
+            {[0, 1].map(copy => (
+              <div className="ribbon-group" key={copy}>
+                {['BUILD', 'PERFORM', 'COMPETE', 'CONNECT'].map(word => (
+                  <span className="ribbon-word" key={word}>{word}<b>✳</b></span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <section className="events-section" id="events" tabIndex={-1} aria-labelledby="events-title">
           <div className="events-background" aria-hidden="true">
             <GradientASCII
               colors={festivalColors}
@@ -112,11 +101,17 @@ function App() {
             </div>
           </div>
         </section>
-        <section className="about" id="about"><div className="shell section split">
+        <PictureRailGallery
+          items={PICTURE_RAIL_PRINTS}
+          heading="Event Time line"
+          caption="Slide a frame along the rail or open a print to see the back."
+          autoplay
+        />
+        <section className="about" id="about" tabIndex={-1}><div className="shell section split">
           <div><p className="eyebrow"><span></span> ABOUT THE FEST</p><h2>Made for<br />campus<span className="period">.</span></h2></div>
           <div><p>Tantrautsav brings technology, performance, and friendly competition together. Come to try something new, meet students beyond your circle, or get a first look at what others are building.</p><a className="pill" href="#faq">Plan your visit</a></div>
         </div></section>
-        <section className="shell section split" id="faq">
+        <section className="shell section split" id="faq" tabIndex={-1}>
           <div><p className="eyebrow"><span></span> PLAN YOUR VISIT</p><h2>Fest FAQ<span className="period">.</span></h2></div>
           <div className="questions">
             <details><summary>When and where is Tantrautsav?</summary><p>The fest dates and venue are to be announced.</p></details>
@@ -126,6 +121,7 @@ function App() {
         </section>
       </main>
       <footer className="shell footer"><a className="brand" href="#top"><span className="mark" aria-hidden="true">✳</span> TANTRAUTSAV<span className="period">.</span></a><a href="#top">Back to top</a></footer>
+      </div>
     </>
   );
 }
