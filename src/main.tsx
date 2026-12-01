@@ -48,7 +48,8 @@ function App() {
           <img className="masthead-logo masthead-logo-round" src={`${import.meta.env.BASE_URL}College_Logo.png`} alt="College logo" />
           <p className="college-name">
             <span>BUNTS SANGHA MUMBAI'S</span>{' '}
-            ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp; SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)
+            ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp; SHOBHA JAYARAM SHETTY COLLEGE FOR BMS
+            <br />(AUTONOMOUS)
           </p>
           <img className="masthead-logo" src={`${import.meta.env.BASE_URL}Bunts_Logo.png`} alt="Bunts Sangha Mumbai logo" />
         </div>
