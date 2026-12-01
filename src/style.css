@@ -99,6 +99,19 @@ body:has(.hello-preloader) { overflow: hidden; }
   color: #405721;
   letter-spacing: .08em;
 }
+@media (max-width: 600px) {
+  .masthead {
+    --logo-size: clamp(24px, 6vw, 34px);
+    width: calc(100% - 32px);
+    max-width: 500px;
+    gap: 6px;
+    padding: 4px 10px;
+  }
+  .college-name {
+    font-size: clamp(.5rem, 1.6vw, .625rem);
+    line-height: 1.15;
+  }
+}
 .nav-brand {
   display: inline-flex;
   align-items: center;
