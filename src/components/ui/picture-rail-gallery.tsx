@@ -10,6 +10,7 @@ export interface PictureRailItem {
   /** Accessible name, caption and detail title. */
   title: string;
   artist?: string;
+  registration?: { label: string; href: string };
   year?: string;
   /** Artwork shown behind the glass. */
   image: string;
@@ -62,7 +63,7 @@ const MARGIN = 0.05;
 const EDGE = 36;
 const RAIL_MIN_UNIT = 90;
 const RAIL_MAX_UNIT = 150;
-const CAROUSEL_MAX_UNIT = 128;
+const CAROUSEL_MAX_UNIT = 220;
 const LIFT_SCALE = 0.06;
 /**
  * Chromium rasterizes a layer under a rotated perspective transform at about 1 CSS px, so a lifted print went soft on
@@ -146,7 +147,7 @@ function layoutFor(shapes: Shape[], drops: number[], width: number): Layout {
   const maxW = shapes.reduce((m, s) => Math.max(m, s.w), 0);
   const fit = n ? (width - 2 * EDGE) / (sumW + Math.max(0, n - 1) * GAP + 2 * BREATH + maxW * (LIFT_GROW - 1)) : RAIL_MAX_UNIT;
   const carousel = fit < RAIL_MIN_UNIT;
-  const unit = carousel ? clamp(width * 0.2, 92, CAROUSEL_MAX_UNIT) : Math.min(RAIL_MAX_UNIT, fit);
+  const unit = carousel ? Math.min((width * 0.66) / (maxW || 1), CAROUSEL_MAX_UNIT) : Math.min(RAIL_MAX_UNIT, fit);
   const railTop = 6;
   const railT = Math.round(clamp(unit * 0.11, 9, 16));
   const pivotY = railTop + railT + Math.round(unit * 0.045) + 2;
@@ -1156,13 +1157,13 @@ function Detail({ uid, item, shape, index, total, labels, reduced, source, onLif
   const byline = [item.artist, item.year].filter(Boolean).join(", ");
 
   return createPortal(
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-[150] flex items-center justify-center overflow-y-auto p-6 text-foreground" onKeyDown={onKeyDown}>
-      <div aria-hidden="true" className={`absolute inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-300 motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`} onClick={dismiss} />
-      <button ref={closeRef} type="button" onClick={dismiss} className={`absolute right-5 top-5 z-10 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium tracking-wide text-muted-foreground outline-none transition-[opacity,color] duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-[150] flex flex-col items-center overflow-y-auto overscroll-contain p-4 text-foreground sm:p-6" onKeyDown={onKeyDown}>
+      <div aria-hidden="true" className={`fixed inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-300 motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`} onClick={dismiss} />
+      <button ref={closeRef} type="button" onClick={dismiss} className={`fixed right-3 top-3 z-10 bg-background sm:right-5 sm:top-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium tracking-wide text-muted-foreground outline-none transition-[opacity,color] duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}>
         {labels.close}
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 3l10 10M13 3L3 13" /></svg>
       </button>
-      <div className="relative grid w-full max-w-5xl items-center justify-items-center gap-8 pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:gap-12">
+      <div className="relative my-auto grid w-full max-w-5xl shrink-0 items-center justify-items-center gap-5 pt-12 sm:gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:gap-12">
         <div ref={figureRef} data-figure className="relative" style={{ width: w, height: h }}>
           <div aria-hidden="true" className="absolute inset-x-[10%] -bottom-[7%] h-[16%] rounded-[50%] bg-black opacity-[0.18] blur-xl dark:opacity-60" />
           <div
@@ -1190,9 +1191,14 @@ function Detail({ uid, item, shape, index, total, labels, reduced, source, onLif
           {byline && <p className="text-sm text-muted-foreground">{byline}</p>}
           {item.tag && <p className="text-lg font-medium tabular-nums">{item.tag}</p>}
           {item.details && item.details.length > 0 && (
-            <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
-              {item.details.map((detail) => <li key={detail} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{detail}</li>)}
+            <ul className="grid w-full max-w-prose list-disc gap-2 pl-5 text-left">
+              {item.details.map((detail) => <li key={detail} className="text-sm leading-relaxed text-muted-foreground">{detail}</li>)}
             </ul>
+          )}
+          {item.registration && (
+            <a href={item.registration.href} className="pill self-center md:self-start">
+              {item.registration.label}
+            </a>
           )}
           <div role="group" aria-label={`${labels.front} / ${labels.back}`} className="mt-1 inline-flex justify-center gap-6 md:justify-start">
             {(["front", "back"] as const).map((face) => (

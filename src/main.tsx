@@ -41,23 +41,24 @@ function App() {
         {showIntro && <HelloPreloader onDismiss={dismissIntro} />}
       </AnimatePresence>
       <div inert={showIntro}>
-      <header className="header">
-        <div className="shell">
-          <a className="brand nav-brand" href="#top">
-            <span className="nav-mark" aria-hidden="true">{'\u2733'}</span>
-            <span>TANTRAUTSAV<span className="period">.</span></span>
-          </a>
-        </div>
-      </header>
-      <FloatingMenu items={navigation} />
       <main>
         <section className="hero" aria-labelledby="title">
+      <header className="header">
+        <div className="shell masthead">
+          <img className="masthead-logo masthead-logo-round" src={`${import.meta.env.BASE_URL}College_Logo.png`} alt="College logo" />
+          <p className="college-name">
+            <span>BUNTS SANGHA MUMBAI'S</span>{' '}
+            ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp; SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)
+          </p>
+          <img className="masthead-logo" src={`${import.meta.env.BASE_URL}Bunts_Logo.png`} alt="Bunts Sangha Mumbai logo" />
+        </div>
+      </header>
           <video className="hero-video" ref={video} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} src={`${import.meta.env.BASE_URL}fest.mp4`} muted loop playsInline preload="metadata" aria-hidden="true"></video>
           <div className="shell hero-inner">
             <div className="intro">
-              <p className="eyebrow"><span></span> THE COLLEGE FEST</p>
+              <p className="eyebrow"><span></span> THE COLLEGE FESTIVAL</p>
               <h1 id="title">TANTRA<wbr />UTSAV<span>.</span></h1>
-              <p className="lede">Build something, take the stage, or bring your crew and compete.</p>
+              <p className="lede">Discover new ideas, put your skills to the test, and make memories with your crew.</p>
               <a className="pill" href="#events">Explore events</a>
             </div>
             <button className="film-button" type="button" onClick={toggleTeaser} data-playing={playing || undefined} aria-label={playing ? "Pause festival teaser" : "Play festival teaser"}>
@@ -66,6 +67,7 @@ function App() {
             </button>
           </div>
         </section>
+        <FloatingMenu items={navigation} />
         <div className="ribbon" aria-hidden="true">
           <div className="ribbon-track">
             {[0, 1].map(copy => (
@@ -92,31 +94,26 @@ function App() {
             />
           </div>
           <div className="shell section events-content">
-            <p className="eyebrow"><span></span> EXPLORE THE FEST</p>
-            <h2 id="events-title">Find your event<span className="period">.</span></h2>
-            <div className="cards">
-              <article className="card tech"><span className="symbol" aria-hidden="true">⌘</span><h3>Tech</h3><p>Bring your ideas to life through code, design, and hands-on challenges.</p></article>
-              <article className="card stage"><span className="symbol" aria-hidden="true">✳</span><h3>Culture</h3><p>Take the stage or cheer on the students who make it their own.</p></article>
-              <article className="card play"><span className="symbol" aria-hidden="true">◎</span><h3>Competition</h3><p>Team up, test your skills, and meet people who share your interests.</p></article>
-            </div>
+            <p className="eyebrow" id="events-title"><span></span> EXPLORE THE FEST</p>
+            <PictureRailGallery
+              items={PICTURE_RAIL_PRINTS}
+              heading="Event Time line"
+              caption="Slide a frame along the rail or open a print to see the back."
+              autoplay
+            />
           </div>
         </section>
-        <PictureRailGallery
-          items={PICTURE_RAIL_PRINTS}
-          heading="Event Time line"
-          caption="Slide a frame along the rail or open a print to see the back."
-          autoplay
-        />
         <section className="about" id="about" tabIndex={-1}><div className="shell section split">
-          <div><p className="eyebrow"><span></span> ABOUT THE FEST</p><h2>Made for<br />campus<span className="period">.</span></h2></div>
-          <div><p>Tantrautsav brings technology, performance, and friendly competition together. Come to try something new, meet students beyond your circle, or get a first look at what others are building.</p><a className="pill" href="#faq">Plan your visit</a></div>
+          <div><p className="eyebrow"><span></span> ABOUT THE FEST</p><h2>Ideas meet<br />competition<span className="period">.</span></h2></div>
+          <div><p>Tantrautsav is a college festival bringing students together to create, compete, and explore technology. Take on the TIMEVERSE hackathon, pitch an idea at PITCHCRAFT, design for the web, or join the BGMI tournament, quiz, and campus treasure hunt. Each event offers a different way to put your skills to work and share the experience with fellow students.</p><a className="pill" href="#faq">Fest information</a></div>
         </div></section>
         <section className="shell section split" id="faq" tabIndex={-1}>
-          <div><p className="eyebrow"><span></span> PLAN YOUR VISIT</p><h2>Fest FAQ<span className="period">.</span></h2></div>
+          <div><p className="eyebrow"><span></span> FEST INFORMATION</p><h2>Fest FAQ<span className="period">.</span></h2></div>
           <div className="questions">
-            <details><summary>When and where is Tantrautsav?</summary><p>The fest dates and venue are to be announced.</p></details>
-            <details><summary>How do I register?</summary><p>Registration details will be shared once they’re available.</p></details>
-            <details><summary>Where can I find the schedule?</summary><p>The full event schedule is to be announced. Explore the event categories for a preview.</p></details>
+            <details><summary>What events can I join?</summary><p>Explore six events in the timeline: BGMI, Web Design, Idea Pitching, Quiz, Treasure Hunt, and the TIMEVERSE Hackathon. Open a card for its entry fee and rules.</p></details>
+            <details><summary>How do I register?</summary><p>Open the BGMI, PITCHCRAFT, or TIMEVERSE event card and select its registration button. Registration information for the other events will be shared when available.</p></details>
+            <details><summary>When and where is Tantrautsav?</summary><p>The full festival dates and venue are yet to be announced. The TIMEVERSE Hackathon poster lists 19 December 2026.</p></details>
+            <details><summary>Where can I find the schedule?</summary><p>The full event schedule is yet to be announced. Check the event cards for available details and rules.</p></details>
           </div>
         </section>
       </main>
