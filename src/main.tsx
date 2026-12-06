@@ -114,7 +114,7 @@ function App() {
         <section className="shell section split" id="faq" tabIndex={-1}>
           <div><p className="eyebrow"><span></span> PLAN YOUR VISIT</p><h2>Festival FAQ<span className="period">.</span></h2></div>
           <div className="questions">
-            <details><summary>What can I take part in?</summary><p>Choose from six events: BATTLE BEYOND TIME (BGMI), WEBVOLUTION (web design), PITCHCRAFT (idea pitching), TIME MASTER (quiz), SEEK THE SPOILS (treasure hunt), and TIMEVERSE (hackathon).</p></details>
+            <details><summary>What can I take part in?</summary><p>Choose from six events: BATTLE BEYOND TIME (BGMI), WEBVOLUTION (web design), PITCHCRAFT (idea pitching), QuizParadox (quiz), SEEK THE SPOILS (treasure hunt), and TIMEVERSE (hackathon).</p></details>
             <details><summary>How do I sign up?</summary><p>Open your event card to check the entry fee, rules, and team size. Then select the registration button to sign up.</p></details>
             <details><summary>When and where is Tantrautsav?</summary>
               <p>All festival events are scheduled for 19 December 2026, except for the first round of TIMEVERSE, which takes place earlier.</p>

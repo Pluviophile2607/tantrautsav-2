@@ -54,9 +54,9 @@ export const PICTURE_RAIL_PRINTS: PictureRailItem[] = [
   },
   {
     id: "rain-study",
-    title: "TIME MASTER",
+    title: "QuizParadox",
     artist: "Quiz event",
-    registration: { label: "Register for TIME MASTER", href: "https://tantra-utsav-techtock-quiz.vercel.app/" },
+    registration: { label: "Register for QuizParadox", href: "https://tantra-utsav-techtock-quiz.vercel.app/" },
     image: `${import.meta.env.BASE_URL}Quiz.png`,
     aspect: 1122 / 1402,
     frame: "black",
