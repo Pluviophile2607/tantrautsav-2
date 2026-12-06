@@ -6,6 +6,8 @@ import FloatingMenu from './components/ui/liquid-morph-floating-menu';
 import PictureRailGallery from './components/ui/picture-rail-gallery';
 import { PICTURE_RAIL_PRINTS } from './components/gallery-prints';
 import HelloPreloader from './components/ui/hello-preloader';
+import StringTieFooter from './components/ui/string-tie-footer';
+import FestivalCountdown from './components/festival-countdown';
 import './style.css';
 
 const festivalColors = ['#577629', '#f6f8ff', '#7ba836', '#84cc16'];
@@ -58,7 +60,7 @@ function App() {
           <div className="shell hero-inner">
             <div className="intro">
               <p className="eyebrow"><span></span> THE COLLEGE FESTIVAL</p>
-              <h1 id="title">TANTRA<wbr />UTSAV<span>.</span></h1>
+              <h1 id="title"><img className="festival-logo" src={`${import.meta.env.BASE_URL}Tantra%20Utsav%20Logo.png`} alt="Tantra Utsav" /></h1>
               <p className="lede">Discover new ideas, put your skills to the test, and make memories with your crew.</p>
               <a className="pill" href="#events">Explore events</a>
             </div>
@@ -80,6 +82,7 @@ function App() {
             ))}
           </div>
         </div>
+        <FestivalCountdown />
         <section className="events-section" id="events" tabIndex={-1} aria-labelledby="events-title">
           <div className="events-background" aria-hidden="true">
             <GradientASCII
@@ -109,16 +112,23 @@ function App() {
           <div><p>Tantrautsav is a college festival bringing students together to create, compete, and explore technology. Take on the TIMEVERSE hackathon, pitch an idea at PITCHCRAFT, design for the web, or join the BGMI tournament, quiz, and campus treasure hunt. Each event offers a different way to put your skills to work and share the experience with fellow students.</p><a className="pill" href="#faq">Fest information</a></div>
         </div></section>
         <section className="shell section split" id="faq" tabIndex={-1}>
-          <div><p className="eyebrow"><span></span> FEST INFORMATION</p><h2>Fest FAQ<span className="period">.</span></h2></div>
+          <div><p className="eyebrow"><span></span> PLAN YOUR VISIT</p><h2>Festival FAQ<span className="period">.</span></h2></div>
           <div className="questions">
-            <details><summary>What events can I join?</summary><p>Explore six events in the timeline: BGMI, Web Design, Idea Pitching, Quiz, Treasure Hunt, and the TIMEVERSE Hackathon. Open a card for its entry fee and rules.</p></details>
-            <details><summary>How do I register?</summary><p>Open the BGMI, PITCHCRAFT, or TIMEVERSE event card and select its registration button. Registration information for the other events will be shared when available.</p></details>
-            <details><summary>When and where is Tantrautsav?</summary><p>The full festival dates and venue are yet to be announced. The TIMEVERSE Hackathon poster lists 19 December 2026.</p></details>
-            <details><summary>Where can I find the schedule?</summary><p>The full event schedule is yet to be announced. Check the event cards for available details and rules.</p></details>
+            <details><summary>What can I take part in?</summary><p>Choose from six events: BATTLE BEYOND TIME (BGMI), WEBVOLUTION (web design), PITCHCRAFT (idea pitching), TIME MASTER (quiz), SEEK THE SPOILS (treasure hunt), and TIMEVERSE (hackathon).</p></details>
+            <details><summary>How do I sign up?</summary><p>Open your event card to check the entry fee, rules, and team size. Then select the registration button to sign up.</p></details>
+            <details><summary>When and where is Tantrautsav?</summary>
+              <p>All festival events are scheduled for 19 December 2026, except for the first round of TIMEVERSE, which takes place earlier.</p>
+              <ul>
+                <li><strong>Round 1 — Idea submission:</strong> 12–13 December 2026.</li>
+                <li><strong>Round 2 — Offline hackathon:</strong> 19 December 2026.</li>
+              </ul>
+              <p>The venue is still to be announced.</p>
+            </details>
+            <details><summary>Where can I check event timings?</summary><p>Open an event card to see its poster and any available timing details. The full festival schedule is still to be announced.</p></details>
           </div>
         </section>
       </main>
-      <footer className="shell footer"><a className="brand" href="#top"><span className="mark" aria-hidden="true">✳</span> TANTRAUTSAV<span className="period">.</span></a><a href="#top">Back to top</a></footer>
+      <StringTieFooter />
       </div>
     </>
   );

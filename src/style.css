@@ -203,6 +203,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;line-height:.9}
   line-height: .8;
 }
 .hero h1 span { color: var(--acid); }
+.festival-logo { display: block; width: min(100%, 44rem); height: auto; }
 .hero .lede {
   max-width: 31ch;
   margin: 28px 0;
@@ -339,3 +340,30 @@ summary{cursor:pointer;font-weight:700}
 }
 .events-content { position: relative; }
 .events-section .card { background: #19191bec; }
+
+@media (max-width: 760px), (max-height: 500px) {
+  .hero .header { position: relative; padding-block: 12px 0; }
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding-block: clamp(32px, 9vw, 72px) 36px;
+    gap: 18px;
+  }
+  .hero .eyebrow { margin-bottom: 12px; }
+  .hero .lede { margin-block: 16px 22px; }
+  .film-button { position: static; justify-self: start; }
+}
+
+@media (max-width: 600px) {
+  .hero .masthead {
+    width: min(500px, calc(100% - 24px));
+    border-radius: 24px;
+    padding: 8px;
+  }
+  .hero .college-name {
+    font-size: clamp(.625rem, 2vw, .75rem);
+    line-height: 1.25;
+  }
+  .split h2 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+  .questions summary { min-height: 44px; align-content: center; }
+}
