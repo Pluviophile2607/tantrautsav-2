@@ -33,11 +33,11 @@ export default function FestivalCountdown() {
       </h2>
       <p><time dateTime="2026-12-19">19 December 2026</time></p>
       {!finished && (
-        <div role="timer" aria-live="off" className="mx-auto mt-6 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+        <div role="timer" aria-live="off" className="mx-auto mt-6 grid max-w-2xl grid-cols-4 gap-1.5 sm:gap-3">
           {units.map(({ label, value }) => (
-            <div key={label} className="rounded-xl border border-white/15 bg-white/5 px-2 py-4">
-              <Counter value={value} minDigits={2} fontSize={80} fontWeight={600} />
-              <div className="mt-1 text-sm text-muted-foreground">{label}</div>
+            <div key={label} className="min-w-0 rounded-xl border border-white/15 bg-white/5 px-0.5 py-2 sm:px-2 sm:py-4">
+              <Counter value={value} minDigits={2} fontSize="clamp(1rem, 10vw, 80px)" fontWeight={600} />
+              <div className="mt-1 text-[clamp(0.625rem,2.4vw,0.875rem)] text-muted-foreground">{label}</div>
             </div>
           ))}
         </div>
