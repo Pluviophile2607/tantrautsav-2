@@ -39,7 +39,7 @@ export default function StringTieFooter() {
         </div>
         <button className="tie-button tie-button-bottom" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="footer-note" aria-label={open ? 'Close the envelope' : 'Open the envelope'}><span /></button>
         <svg className="tie-cord" viewBox="0 0 100 210" aria-hidden="true"><path d="M50 172 C14 172 14 131 50 112 C86 93 86 38 50 38 C14 38 14 82 50 101 C86 120 86 172 50 172 C28 172 24 150 39 139" pathLength="1" /></svg>
-        <div className="tie-bottom"><div><p className="tie-small">THE COLLEGE FESTIVAL</p><a className="tie-brand" href="#top"><img className="tie-brand-logo" src={`${import.meta.env.BASE_URL}Tantra%20Utsav%20Logo.png`} alt="Tantra Utsav" /></a></div><div className="tie-bottom-right"><p>Made for the curious.</p><a href="#top">Back to top ↑</a></div></div>
+        <div className="tie-bottom"><div><p className="tie-small">THE COLLEGE FESTIVAL</p><a className="tie-brand" href="#top"><img className="tie-brand-logo" src={`${import.meta.env.BASE_URL}tantra-utsav-logo.webp`} alt="Tantra Utsav" /></a></div><div className="tie-bottom-right"><p>Made for the curious.</p><a href="#top">Back to top ↑</a></div></div>
       </div>
     </footer>
   );

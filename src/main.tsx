@@ -25,10 +25,10 @@ function App() {
   const dismissIntro = useCallback(() => setShowIntro(false), []);
 
   useEffect(() => {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!showIntro && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       void video.current?.play().catch(() => {});
     }
-  }, []);
+  }, [showIntro]);
 
   function toggleTeaser() {
     const teaser = video.current;
@@ -47,20 +47,20 @@ function App() {
         <section className="hero" aria-labelledby="title">
       <header className="header">
         <div className="shell masthead">
-          <img className="masthead-logo masthead-logo-round" src={`${import.meta.env.BASE_URL}College_Logo.png`} alt="College logo" />
+          <img className="masthead-logo masthead-logo-round" src={`${import.meta.env.BASE_URL}college-logo.webp`} alt="College logo" />
           <p className="college-name">
             <span>BUNTS SANGHA MUMBAI'S</span>{' '}
             ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp; SHOBHA JAYARAM SHETTY COLLEGE FOR BMS
             <br />(AUTONOMOUS)
           </p>
-          <img className="masthead-logo" src={`${import.meta.env.BASE_URL}Bunts_Logo.png`} alt="Bunts Sangha Mumbai logo" />
+          <img className="masthead-logo" src={`${import.meta.env.BASE_URL}bunts-logo.webp`} alt="Bunts Sangha Mumbai logo" />
         </div>
       </header>
-          <video className="hero-video" ref={video} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} src={`${import.meta.env.BASE_URL}fest.mp4`} muted loop playsInline preload="metadata" aria-hidden="true"></video>
+          <video className="hero-video" ref={video} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} src={`${import.meta.env.BASE_URL}fest.mp4`} muted loop playsInline preload={showIntro ? 'auto' : 'metadata'} aria-hidden="true"></video>
           <div className="shell hero-inner">
             <div className="intro">
               <p className="eyebrow"><span></span> THE COLLEGE FESTIVAL</p>
-              <h1 id="title"><img className="festival-logo" src={`${import.meta.env.BASE_URL}Tantra%20Utsav%20Logo.png`} alt="Tantra Utsav" /></h1>
+              <h1 id="title"><img className="festival-logo" src={`${import.meta.env.BASE_URL}tantra-utsav-logo.webp`} fetchPriority="high" alt="Tantra Utsav" /></h1>
               <p className="lede">Discover new ideas, put your skills to the test, and make memories with your crew.</p>
               <a className="pill" href="#events">Explore events</a>
             </div>
